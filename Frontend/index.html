@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>OmniLearn - AI</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #f1f1f1;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 25px;
+      background: #1e1e1e;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+      margin-bottom: 6px;
+    }
+
+    p {
+      color: #aaa;
+      margin-top: 0;
+    }
+
+    .upload-bar {
+      margin-top: 20px;
+    }
+
+    .controls {
+      margin-top: 20px;
+      padding: 15px;
+      background: #2a2a2a;
+      border-radius: 8px;
+    }
+
+    select, input, button {
+      padding: 10px;
+      margin: 6px 4px;
+      border-radius: 6px;
+      border: none;
+      font-size: 14px;
+    }
+
+    input {
+      min-width: 180px;
+    }
+
+    button {
+      background: #4f46e5;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    .mode-buttons {
+      margin-top: 10px;
+    }
+
+    .section {
+      margin-top: 30px;
+    }
+
+    .card {
+      background: #2a2a2a;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    .placeholder {
+      color: #aaa;
+      font-style: italic;
+    }
+
+    .spinner {
+      display: none;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🧠 OmniLearn - AI</h1>
+    <p>Study from PDFs, generate adaptive MCQs, summaries, and track learning progress</p>
+
+    <!-- PDF Upload -->
+    <div class="controls">
+      <input type="password" id="apiKey" placeholder="OpenAI API Key"/>
+      <button onclick="setApiKey()">Set API Key</button>
+      <span id="apiStatus" style="margin-left:10px;color:#9ca3af;"></span>
+    </div>
+    
+    <div class="upload-bar">
+      <input type="file" id="pdfFile" accept="application/pdf" />
+      <button onclick="uploadPDF()">Upload PDF</button>
+      <div id="uploadStatus" style="margin-top:8px;"></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <select id="difficulty">
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+
+      <input id="studentId" placeholder="Student ID" />
+
+      <div class="mode-buttons">
+        <button onclick="setMode('mcq')">📝 MCQs</button>
+        <button onclick="setMode('summary')">📌 Summary</button>
+        <button onclick="setMode('important')">⭐ Important Questions</button>
+      </div>
+
+      <div style="margin-top:10px;">
+        <button onclick="generateContent()">Generate</button>
+        <button onclick="viewProgress()">View Progress</button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="spinner">⏳ AI is thinking...</div>
+
+    <!-- Output -->
+    <div class="section">
+      <h3 id="sectionTitle">📝 MCQs</h3>
+      <div id="output" class="card placeholder">
+        Upload a PDF and click <b>Generate</b> to begin.
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
